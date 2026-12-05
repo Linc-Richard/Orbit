@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#090d13" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ORBIT" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="application-name" content="ORBIT" />
+    <meta
+      name="description"
+      content="ORBIT — a calm, offline-first personal operating system for your days, habits, goals and money."
+    />
+    <title>ORBIT — Personal Life Management</title>
+    <style>
+      :root {
+        --splash-bg: #090d13;
+        --splash-glow: #16202c;
+        --splash-ink: #e7ecf3;
+        --splash-muted: #66748a;
+        --splash-gold: #d2b47a;
+      }
+
+      html[data-theme='light'] {
+        --splash-bg: #f4f2ec;
+        --splash-glow: #e9e5da;
+        --splash-ink: #15181d;
+        --splash-muted: #67707e;
+        --splash-gold: #9c7737;
+      }
+
+      #orbit-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          120% 90% at 50% 0%,
+          var(--splash-glow) 0%,
+          var(--splash-bg) 62%
+        );
+        color: var(--splash-ink);
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+
+      #orbit-splash[data-hidden] {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .orbit-splash-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        animation: orbit-splash-rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      }
+
+      .orbit-splash-mark {
+        overflow: visible;
+        filter: drop-shadow(0 0 6px rgba(210, 180, 122, 0.28));
+      }
+
+      .orbit-splash-orbit {
+        transform-box: view-box;
+        transform-origin: center;
+        animation: orbit-splash-spin 26s linear infinite;
+      }
+
+      .orbit-splash-orbit-slow {
+        animation-duration: 40s;
+        animation-direction: reverse;
+      }
+
+      .orbit-splash-core {
+        transform-box: view-box;
+        transform-origin: center;
+        animation: orbit-splash-core 4.6s ease-in-out infinite;
+      }
+
+      .orbit-splash-word {
+        margin: 0;
+        font-family:
+          'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.42em;
+        text-indent: 0.42em;
+      }
+
+      .orbit-splash-sub {
+        margin: 6px 0 0;
+        font-family:
+          'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+        text-transform: uppercase;
+        color: var(--splash-muted);
+      }
+
+      .orbit-splash-bar {
+        position: absolute;
+        bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+        width: 132px;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--splash-muted) 28%, transparent);
+      }
+
+      .orbit-splash-bar span {
+        display: block;
+        width: 44%;
+        height: 100%;
+        border-radius: 999px;
+        background: var(--splash-gold);
+        animation: orbit-splash-load 1.5s ease-in-out infinite;
+      }
+
+      @keyframes orbit-splash-rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes orbit-splash-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes orbit-splash-core {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.94;
+        }
+        50% {
+          transform: scale(1.14);
+          opacity: 1;
+        }
+      }
+
+      @keyframes orbit-splash-load {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(330%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .orbit-splash-inner,
+        .orbit-splash-mark,
+        .orbit-splash-orbit,
+        .orbit-splash-core,
+        .orbit-splash-bar span {
+          animation: none !important;
+        }
+      }
+    </style>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var raw = localStorage.getItem('orbit:data:v1')
+        var pref = raw ? (JSON.parse(raw).preferences || {}).theme : 'dark'
+        var dark =
+          pref === 'dark' ||
+          ((pref === 'system' || !pref) &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', dark ? '#090d13' : '#f4f2ec')
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="orbit-splash" role="status" aria-label="Opening ORBIT">
+      <div class="orbit-splash-inner">
+        <svg
+          class="orbit-splash-mark"
+          width="76"
+          height="76"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          fill="none"
+        >
+          <g transform="rotate(-28 24 24)">
+            <g class="orbit-splash-orbit">
+              <ellipse
+                cx="24"
+                cy="24"
+                rx="20"
+                ry="7.3"
+                stroke="#d2b47a"
+                stroke-opacity="0.32"
+                stroke-width="0.9"
+              />
+              <ellipse
+                cx="24"
+                cy="24"
+                rx="19.2"
+                ry="6.8"
+                stroke="#d2b47a"
+                stroke-opacity="0.85"
+                stroke-width="1.4"
+              />
+              <circle cx="43.4" cy="24" r="2" fill="#d2b47a" />
+            </g>
+          </g>
+          <g transform="rotate(32 24 24)">
+            <g class="orbit-splash-orbit orbit-splash-orbit-slow">
+              <ellipse
+                cx="24"
+                cy="24"
+                rx="17"
+                ry="10.4"
+                stroke="#d2b47a"
+                stroke-opacity="0.5"
+                stroke-width="1"
+              />
+            </g>
+          </g>
+          <circle cx="24" cy="24" r="5.4" fill="#d2b47a" class="orbit-splash-core" />
+        </svg>
+        <div style="text-align: center">
+          <p class="orbit-splash-word">ORBIT</p>
+          <p class="orbit-splash-sub">Personal OS</p>
+        </div>
+      </div>
+      <div class="orbit-splash-bar" aria-hidden="true"><span></span></div>
+    </div>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; color: #e7ecf3; background: #090d13">
+        ORBIT needs JavaScript enabled to open your workspace.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
