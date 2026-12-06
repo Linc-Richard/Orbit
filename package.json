@@ -2,6 +2,21 @@
   "name": "orbit",
   "private": true,
   "version": "0.0.0",
+  "description": "ORBIT — an offline-first personal life management system for days, habits, goals and money.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Linc-Richard/Orbit.git"
+  },
+  "homepage": "https://orbit-7ybv81.freebuff.site",
+  "keywords": [
+    "pwa",
+    "productivity",
+    "habits",
+    "personal-finance",
+    "react",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
