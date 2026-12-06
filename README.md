@@ -46,6 +46,8 @@ npm install
 npm run dev        # http://127.0.0.1:5173
 ```
 
+> The repository's default branch is `root`.
+
 ### Scripts
 
 | Command | Purpose |
