@@ -701,6 +701,11 @@
   bottom: calc(4.9rem + env(safe-area-inset-bottom, 0px));
 }
 
+/* Room for the fixed phone tab bar so no card ends up underneath it. */
+.app-main {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
 @media (min-width: 1024px) {
   /* The desktop sidebar replaces the phone tab bar. This rule lives outside
      Tailwind's layers, so it needs its own query to beat the base display. */
